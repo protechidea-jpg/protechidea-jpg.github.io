@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Complaint Form</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+width:320px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="page active" id="page1">
+<h3>Enter Name</h3>
+<input type="text" id="name" placeholder="Your Name">
+<button onclick="nextPage(2)">Continue</button>
+</div>
+
+<div class="page" id="page2">
+<h3>Enter Address</h3>
+<textarea id="address" placeholder="Your Address"></textarea>
+<button onclick="nextPage(3)">Continue</button>
+</div>
+
+<div class="page" id="page3">
+<h3>Enter Pincode</h3>
+<input type="text" id="pincode" placeholder="Pincode">
+<button onclick="nextPage(4)">Continue</button>
+</div>
+
+<div class="page" id="page4">
+<h3>Enter Phone Number</h3>
+<input type="text" id="phone" placeholder="Phone Number">
+<button onclick="sendEmail()">Continue</button>
+</div>
+
+</div>
+
+<script>
+
+function nextPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+page).classList.add("active");
+}
+
+function sendEmail(){
+
+let name=document.getElementById("name").value;
+let address=document.getElementById("address").value;
+let pincode=document.getElementById("pincode").value;
+let phone=document.getElementById("phone").value;
+
+let body=`നമസ്കാരം
+
+പരാതി കത്ത്
+
+With regards
+
+Name: ${name}
+Address: ${address}
+Pincode: ${pincode}
+Phone Number: ${phone}`;
+
+let mail="mailto:Sudheekrishnanb@gmail.com?subject=Complaint Letter&body="+encodeURIComponent(body);
+
+window.location.href=mail;
+
+}
+
+</script>
+
+</body>
+</html>
