@@ -1,10 +1,213 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hello, World!</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaint Letter Mail Draft</title>
+  <style>
+    :root {
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      background: #f5f7fb;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 24px;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #cfd8e3;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .letter-box {
+      border: 1px solid #d7dee8;
+      background: #fbfcfe;
+      border-radius: 8px;
+      padding: 14px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      margin: 12px 0 18px;
+    }
+
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .consent input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      background: #075985;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: #0c4a6e;
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-top: 8px;
+    }
+  </style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
+  <div class="container">
+    <h1>Complaint Letter Sender</h1>
+
+    <div class="grid">
+      <div>
+        <label for="name">NAME:</label>
+        <input type="text" id="name" required />
+      </div>
+      <div>
+        <label for="houseName">HOUSE NAME:</label>
+        <input type="text" id="houseName" required />
+      </div>
+      <div>
+        <label for="address">ADDRESS:</label>
+        <input type="text" id="address" required />
+      </div>
+      <div>
+        <label for="pinCode">PIN CODE:</label>
+        <input type="text" id="pinCode" required />
+      </div>
+      <div>
+        <label for="phoneNumber">PHONE NUMBER:</label>
+        <input type="text" id="phoneNumber" required />
+      </div>
+    </div>
+
+    <div class="letter-box" id="letterPreview"></div>
+
+    <div class="consent">
+      <input type="checkbox" id="disclaimer" />
+      <label for="disclaimer" style="font-weight: 500; margin: 0;">
+        I had read this complaint and sending to the authorities on my wish.
+      </label>
+    </div>
+
+    <button type="button" id="sendBtn">Send</button>
+    <p class="hint">Clicking <strong>Send</strong> opens your email compose window addressed to <strong>pdlsgkerala@gmail.com</strong>.</p>
+  </div>
+
+  <script>
+    const subject = "ആഘോഷങ്ങളിലും പൊതുപരിപാടികളിലും പേപ്പർ പോപ്പർ ഉപയോഗിച്ച് പൊതുസ്ഥലങ്ങൾ മലിനമാക്കുന്നതിനെതിരെ നടപടി സ്വീകരിക്കുന്നതിന് പഞ്ചായത്ത് സെക്രട്ടറിമാർക്ക് നിർദേശം നൽകുന്നതിനെക്കുറിച്ച്";
+
+    function buildLetter() {
+      const name = document.getElementById("name").value.trim();
+      const houseName = document.getElementById("houseName").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const pinCode = document.getElementById("pinCode").value.trim();
+      const phoneNumber = document.getElementById("phoneNumber").value.trim();
+
+      return `From
+NAME: ${name}
+HOUSE NAME: ${houseName}
+ADDRESS: ${address}
+PIN CODE: ${pinCode}
+PHONE NUMBER: ${phoneNumber}
+
+To
+The Principal Director
+Local Self Government Department
+Government of Kerala
+
+Subject: ${subject}
+
+Sir,
+
+ഇന്ത്യൻ ഭരണഘടനയിലെ Article 21 പ്രകാരം ശുചിത്വമുള്ള പരിസ്ഥിതിയിൽ ജീവിക്കാൻ ഓരോ പൗരനും അവകാശമുണ്ട്. എന്നിരുന്നാലും തദ്ദേശസ്വയംഭരണ വകുപ്പ് പുറപ്പെടുവിച്ച 22/03/2026 ലെ WM1/150/2026/LSGD ഉത്തരവ് പല പഞ്ചായത്തുകളിലും യഥാർത്ഥത്തിൽ നടപ്പിലാക്കപ്പെടുന്നില്ല എന്നത് ശ്രദ്ധേയമാണ്.
+
+ഉത്സവാഘോഷങ്ങൾ, രാഷ്ട്രീയ പാർട്ടി പരിപാടികൾ, തിരഞ്ഞെടുപ്പ് പ്രചാരണങ്ങൾ എന്നിവയുടെ ഭാഗമായി കിലോകണക്കിന് പേപ്പർ പോപ്പർ ഉപയോഗിച്ച് പൊതുസ്ഥലങ്ങളും റോഡുകളും വ്യാപകമായി മലിനമാക്കപ്പെടുന്നു. ഇതുമായി ബന്ധപ്പെട്ട പരാതികൾ ലഭിക്കുന്ന സാഹചര്യങ്ങളിലും, അന്വേഷണ നടപടികൾ വൈകിയാണ് ആരംഭിക്കുന്നത്. അതിനാൽ അതുവരെ പേപ്പർ മാലിന്യങ്ങൾ കാറ്റിൽ പറന്നു നീങ്ങി തെളിവുകൾ ഇല്ലാതാകുന്ന സ്ഥിതിയാണ് നിലവിലുള്ളത്.
+
+കഴിഞ്ഞ പഞ്ചായത്ത് തിരഞ്ഞെടുപ്പും, അടുത്തിടെ നടന്ന നിയമസഭ തിരഞ്ഞെടുപ്പുമായി ബന്ധപ്പെട്ട വിജയാഘോഷ പരിപാടികളിലും എല്ലാ രാഷ്ട്രീയ മുന്നണികളും പേപ്പർ പോപ്പർ ഉപയോഗിച്ച് പൊതുവഴികളിൽ മാലിന്യം വിതറി പരിസ്ഥിതി നാശം വരുത്തിയതും വ്യക്തമാണ്. അതിനാൽ നിയമസഭ തിരഞ്ഞെടുപ്പ് വിജയാഘോഷ പരിപാടികളിൽ പേപ്പർ പോപ്പർ ഉപയോഗം പൂർണ്ണമായും നിരോധിക്കേണ്ടത് അനിവാര്യമാണ്.
+
+ഈ സാഹചര്യത്തിൽ,
+
+പേപ്പർ പോപ്പർ ഉപയോഗിച്ച് പൊതുസ്ഥലങ്ങളിൽ മാലിന്യം വിതറുന്നത് കർശനമായി നിരോധിക്കാനും,
+പ്രത്യേകിച്ച് നിയമസഭ തിരഞ്ഞെടുപ്പ് വിജയാഘോഷങ്ങളിലും ഇത്തരം പ്രവർത്തനങ്ങൾ പൂർണ്ണമായും തടയുന്നതിനുള്ള നിർദേശം നൽകാനും,
+അത്തരം പ്രവർത്തനങ്ങൾക്കെതിരെ ഉടൻ തന്നെ നടപടികൾ സ്വീകരിക്കാനും,
+എല്ലാ പഞ്ചായത്ത് സെക്രട്ടറിമാർക്കും വ്യക്തമായ നിർദേശങ്ങൾ നൽകിക്കൊള്ളണമെന്നും,
+പരാതികൾ ലഭിക്കുന്ന ഉടൻ തന്നെ സ്ഥലപരിശോധന നടത്തി ഉത്തരവാദികൾക്കെതിരെ നിയമാനുസൃത നടപടി സ്വീകരിക്കണമെന്നുമാണ് വിനീതമായി അപേക്ഷിക്കുന്നത്.
+
+പരിസ്ഥിതി സംരക്ഷണവും പൊതുജനാരോഗ്യവും ഉറപ്പാക്കുന്നതിന് താങ്കളുടെ അടിയന്തര ഇടപെടൽ പ്രതീക്ഷിക്കുന്നു.`;
+    }
+
+    function refreshPreview() {
+      document.getElementById("letterPreview").textContent = buildLetter();
+    }
+
+    document.querySelectorAll("input[type='text']").forEach((input) => {
+      input.addEventListener("input", refreshPreview);
+    });
+
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const textFields = ["name", "houseName", "address", "pinCode", "phoneNumber"];
+      const emptyField = textFields.find((id) => !document.getElementById(id).value.trim());
+
+      if (emptyField) {
+        alert("Please fill all fields before sending.");
+        return;
+      }
+
+      if (!document.getElementById("disclaimer").checked) {
+        alert("Please accept the disclaimer before sending.");
+        return;
+      }
+
+      const body = buildLetter();
+      const mailtoUrl = mailto:pdlsgkerala@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)};
+      window.location.href = mailtoUrl;
+    });
+
+    refreshPreview();
+  </script>
 </body>
 </html>
 
